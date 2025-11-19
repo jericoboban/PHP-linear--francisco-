@@ -1,0 +1,55 @@
+<?php
+/*
+    Linear Search Program in PHP
+    ----------------------------------
+    This program:
+    - Creates an array of 10+ elements
+    - Asks the user for a value to search
+    - Performs Linear Search manually (no built-in search functions)
+    - Displays whether the item was found and at which index
+
+    Algorithm (Linear Search):
+    - Loop through each element in the array
+    - Compare each element with the target value
+    - If a match is found, return the index
+    - If the loop ends and no match was found, return -1
+*/
+
+// -----------------------------
+// Linear Search Function
+// -----------------------------
+function linearSearch($array, $target) {
+    // Loop through each element
+    for ($i = 0; $i < count($array); $i++) {
+
+        // Check if current element matches target
+        if ($array[$i] == $target) {
+            return $i; // Return index if found
+        }
+    }
+
+    return -1; // Value not found
+}
+
+// -----------------------------
+// Main Program
+// -----------------------------
+
+// Create an array of at least 10 items
+$items = [12, 7, 25, 19, 3, 42, 5, 30, 14, 9];
+
+// Ask user for input (CLI)
+echo "Enter value to search: ";
+$target = trim(fgets(STDIN)); // Read user input
+
+// Perform search
+$result = linearSearch($items, $target);
+
+// Output result
+if ($result != -1) {
+    echo "$target found at index $result.\n";
+} else {
+    echo "$target not found in the array.\n";
+}
+
+?>
